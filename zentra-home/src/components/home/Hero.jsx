@@ -1,5 +1,17 @@
 import { useEffect, useState } from "react";
-import { Info, ChevronLeft, ChevronRight } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  ShieldCheck,
+  FileCheck2,
+  Wrench,
+  BadgeCheck,
+  Truck,
+  PackageCheck,
+  MapPin,
+  UserCheck,
+} from "lucide-react";
+import InfoTooltip from "../ui/InfoTooltip";
 import heroImg from "../../assets/img/hero/hero.jpg";
 import hero1 from "../../assets/img/hero/hero-1.jpg";
 import hero2 from "../../assets/img/hero/hero-2.jpg";
@@ -18,6 +30,8 @@ const INTERVALO = 5000;
 export default function Hero() {
   const [actual, setActual] = useState(0);
   const [pausado, setPausado] = useState(false);
+  // Proporción (ancho / alto) de los banners. Se lee de la primera foto, así no hay que configurarla
+  const [proporcion, setProporcion] = useState(1.6);  
   const total = slides.length;
 
   const anterior = () => setActual((i) => (i - 1 + total) % total);
@@ -33,7 +47,7 @@ export default function Hero() {
   }, [actual, total, pausado]);
 
   return (
-    <section id="inicio" className="hero">
+    <section id="inicio" className="hero" style={{ "--ratio": proporcion }}>
       <div className="hero__contenido">
         <span className="hero__etiqueta">TECNOLOGÍA PARA VIVIR MEJOR</span>
 
@@ -53,13 +67,47 @@ export default function Hero() {
         </div>
 
         <ul className="hero__garantias">
-          <li>Garantía oficial <Info size={14} /></li>
-          <li>Entrega segura <Info size={14} /></li>
+          <li>
+            Garantía oficial
+            <InfoTooltip
+              etiqueta="Más información sobre la garantía oficial"
+              titulo="Garantía oficial"
+              Icono={ShieldCheck}
+              puntos={[
+                { Icono: BadgeCheck, texto: "Productos 100% originales, con respaldo del fabricante o proveedor autorizado." },
+                { Icono: FileCheck2, texto: "Cada compra incluye su certificado de garantía y comprobante de pago." },
+                { Icono: Wrench, texto: "Asistencia técnica en centros de servicio autorizados." },
+              ]}
+              nota="Los plazos y condiciones dependen de cada producto. Consulta los Términos y Condiciones."
+            />
+          </li>
+          <li>
+            Entrega segura
+            <InfoTooltip
+              etiqueta="Más información sobre la entrega segura"
+              titulo="Entrega segura"
+              Icono={Truck}
+              alineacion="centro"
+              puntos={[
+                { Icono: PackageCheck, texto: "Embalaje reforzado para que tu producto llegue en perfecto estado." },
+                { Icono: MapPin, texto: "Seguimiento de tu pedido paso a paso, desde la tienda hasta tu puerta." },
+                { Icono: UserCheck, texto: "Entrega confirmada con revisión del producto al momento de recibirlo." },
+              ]}
+              nota="Los plazos de entrega son estimados y varían según la zona."
+            />
+          </li>
         </ul>
       </div>
 
       <div className="hero__visual">
-        <img className="hero__imagen" src={slides[actual].src} alt={slides[actual].alt} />
+        <img
+          className="hero__imagen"
+          src={slides[actual].src}
+          alt={slides[actual].alt}
+          onLoad={(e) => {
+            if (actual === 0) setProporcion(e.currentTarget.naturalWidth / e.currentTarget.naturalHeight);
+          }}
+        />
 
         {total > 1 && (
           <>

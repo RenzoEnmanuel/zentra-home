@@ -4,7 +4,8 @@ const M = { izq: 46, der: 14, arr: 14, abajo: 30 }; // márgenes para los textos
 
 export default function GraficoVentas({ datos }) {
   const maximo = Math.max(...datos.map((d) => d.monto));
-  const tope = Math.ceil(maximo / 20000) * 20000; // sube al siguiente múltiplo de 20 mil
+  // Sube al siguiente múltiplo de 20 mil (mínimo 20 mil, para que sin ventas el gráfico no se rompa)
+  const tope = Math.max(Math.ceil(maximo / 20000) * 20000, 20000);
   const w = ANCHO - M.izq - M.der;
   const h = ALTO - M.arr - M.abajo;
 

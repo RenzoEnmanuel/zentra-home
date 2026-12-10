@@ -29,4 +29,14 @@ class Cliente extends Authenticatable
     protected $casts = [
         'password' => 'hashed',
     ];
+
+    public function pedidos()
+    {
+        return $this->hasMany(Pedido::class, 'id_cliente', 'id_cliente');
+    }
+
+    public function resenas()
+    {
+        return $this->hasMany(Resena::class, 'id_cliente', 'id_cliente');
+    }    
 }

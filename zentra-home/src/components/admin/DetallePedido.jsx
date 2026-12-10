@@ -5,6 +5,9 @@ import { formatoSoles } from "../../utils/formato";
 export default function DetallePedido({ pedido, onCerrar, onGuardar }) {
   const [estado, setEstado] = useState(pedido.estado);
 
+  // Posición del estado actual: los anteriores se bloquean porque un pedido solo avanza
+  const indiceActual = ESTADOS_ADMIN.indexOf(pedido.estado);  
+
   // Cerrar con la tecla Escape
   useEffect(() => {
     const alTeclear = (e) => e.key === "Escape" && onCerrar();
@@ -33,9 +36,16 @@ export default function DetallePedido({ pedido, onCerrar, onGuardar }) {
         <label>
           Estado del pedido
           <select value={estado} onChange={(e) => setEstado(e.target.value)}>
-            {ESTADOS_ADMIN.map((e) => <option key={e} value={e}>{e}</option>)}
+            {ESTADOS_ADMIN.map((e, i) => (
+              <option key={e} value={e} disabled={i < indiceActual}>{e}</option>
+            ))}
           </select>
         </label>
+        <p className="modal__ayuda">
+          {pedido.estado === "Entregado"
+            ? "Este pedido ya fue entregado y su estado no puede cambiar."
+            : "Los estados anteriores están bloqueados: un pedido solo puede avanzar."}
+        </p>
 
         <div className="modal__acciones">
           <button type="button" className="boton-pildora boton-pildora--claro" onClick={onCerrar}>
@@ -44,6 +54,7 @@ export default function DetallePedido({ pedido, onCerrar, onGuardar }) {
           <button
             type="button"
             className="boton-pildora"
+            disabled={estado === pedido.estado}            
             onClick={() => onGuardar(pedido.codigo, estado)}
           >
             Guardar

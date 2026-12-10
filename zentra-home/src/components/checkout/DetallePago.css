@@ -1,0 +1,56 @@
+.pago-detalle { display: grid; gap: 16px; }
+.pago-detalle__fila { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+/* Checkout.css separa los campos con un margen; aquí la separación ya la da el "gap" */
+.paso__tarjeta .pago-detalle .campo + .campo { margin-top: 0; }
+
+.pago-detalle__marca {
+  margin-left: 10px;
+  padding: 1px 10px;
+  border: 1px solid var(--color-primario);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+.pago-detalle__texto { color: var(--color-primario); line-height: 1.6; font-size: 0.9rem; }
+.pago-detalle__nota { font-size: 0.78rem; line-height: 1.5; color: #666; }
+.pago-detalle__pasos {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 20px;
+  color: var(--color-primario);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+/* Yape / Plin */
+.yape-codigo {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 16px;
+  text-align: center;
+  background: #fff;
+  border: 1.5px dashed var(--color-primario);
+  border-radius: 16px;
+  color: var(--color-primario);
+  font-size: 0.85rem;
+}
+.yape-codigo__etiqueta { font-size: 0.75rem; color: #666; }
+.yape-codigo__valor { font-family: var(--fuente-destacada); font-size: 1.5rem; letter-spacing: 0.08em; }
+.yape-codigo--vencido { border-color: var(--color-agotado); color: var(--color-agotado); }
+
+/* Mercado Pago */
+.mp-plazo {
+  display: grid;
+  gap: 4px;
+  padding: 14px 16px;
+  background: #fff;
+  border-left: 4px solid var(--banner-3);
+  border-radius: 12px;
+  color: var(--color-primario);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}

@@ -3,26 +3,6 @@ import { http } from "./http";
 const USAR_MOCK = import.meta.env.VITE_USAR_MOCK_PEDIDOS !== "false";
 const esperar = (ms) => new Promise((resolver) => setTimeout(resolver, ms));
 
-/*
- * CONTRATO CON EL BACK-END (para coordinar con Renzo)
- *
- *  * POST /api/pedidos            (Authorization: Bearer <token>)
- *   body:  { tipo_entrega, direccion, telefono_contacto, metodo_pago, correo_boleta,
- *            detalle: [{ id_producto, cantidad }] }
- *   201 :  { codigo_rastreo, estado, fecha_registro, monto_total, costo_envio,
- *            tipo_entrega, direccion, metodo_pago, correo_boleta,
- *            detalle: [{ id_producto, nombre, cantidad, precio_unitario, subtotal }] }
- *   422 :  { message, errors }   // ej. stock insuficiente
- *
- * GET /api/pedidos/{codigo_rastreo}
- *   200 :  el mismo objeto de arriba
- *   404 :  { message }
- *
- * IMPORTANTE: el front NO envía precios ni totales. El back los calcula desde la
- * base de datos (si no, cualquiera podría cambiar un precio desde el navegador).
- * El cliente se identifica por el token, no por el body.
- */
-
 // ---------- Error uniforme (mismo estilo que authService) ----------
 function crearError(mensaje, campos = {}) {
   const error = new Error(mensaje);
@@ -42,7 +22,12 @@ function normalizarError(err) {
     );
   }
   return crearError(data?.message ?? "Ocurrió un error inesperado. Inténtalo nuevamente.");
+
+  if (status === 429) {
+    return crearError("Realizaste demasiadas consultas seguidas. Espera un minuto e inténtalo de nuevo.");
+  }
 }
+
 
 // ---------- MOCK: simula la tabla PEDIDO en el navegador ----------
 const CLAVE_PEDIDOS = "zentra-pedidos-mock";

@@ -53,8 +53,8 @@ export default function AdminPedidos() {
       const actualizado = await cambiarEstadoPedido(codigo, nuevoEstado);
       setPedidos((lista) => lista.map((p) => (p.codigo === codigo ? actualizado : p)));
       setError("");
-    } catch {
-      setError("No se pudo guardar el estado del pedido.");
+    } catch (err) {
+      setError(err.response?.data?.message ?? "No se pudo guardar el estado del pedido.");
     }
     setSeleccionado(null);
   };

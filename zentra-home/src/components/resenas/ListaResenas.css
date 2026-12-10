@@ -1,0 +1,60 @@
+.resenas { display: flex; flex-direction: column; gap: 24px; }
+
+/* Resumen: promedio a la izquierda, barras a la derecha */
+.resenas__resumen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 28px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid #eee;
+}
+.resenas__promedio { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.resenas__promedio strong {
+  font-family: var(--fuente-titulos);
+  font-size: 2.4rem;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--color-primario);
+}
+.resenas__promedio span { font-size: 0.75rem; color: #777; }
+
+.resenas__barras { flex: 1; min-width: 200px; display: flex; flex-direction: column; gap: 6px; list-style: none; }
+.resenas__barras li { display: flex; align-items: center; gap: 10px; font-size: 0.75rem; color: #555; }
+.resenas__barra { flex: 1; height: 8px; border-radius: 999px; background: #e9eeed; overflow: hidden; }
+.resenas__barra div { height: 100%; border-radius: 999px; background: #f2a900; }
+.resenas__cantidad { min-width: 18px; text-align: right; }
+
+/* Cada comentario */
+.resenas__lista { display: flex; flex-direction: column; list-style: none; }
+.resena { display: flex; gap: 14px; padding: 18px 0; border-bottom: 1px solid #eee; }
+.resena:last-child { border-bottom: none; }
+
+.resena__avatar {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--color-primario);
+  color: #fff;
+  font-family: var(--fuente-destacada);
+}
+
+.resena__cuerpo { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.resena__cabecera { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.resena__verificada {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e6f0ee;
+  color: var(--color-primario);
+  font-size: 0.68rem;
+}
+.resena__meta { display: flex; align-items: center; gap: 10px; font-size: 0.72rem; color: #777; }
+.resena__texto { line-height: 1.5; overflow-wrap: anywhere; }
+
+.resenas__reintentar { margin-left: 8px; color: var(--color-primario); text-decoration: underline; }

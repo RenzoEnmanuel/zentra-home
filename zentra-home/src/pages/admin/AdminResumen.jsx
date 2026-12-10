@@ -1,42 +1,88 @@
+import { useEffect, useState } from "react";
 import { ClipboardList, ShoppingCart, Package, Info } from "lucide-react";
 import TarjetaDato from "../../components/admin/TarjetaDato";
 import GraficoVentas from "../../components/admin/GraficoVentas";
 import DonaEstados from "../../components/admin/DonaEstados";
-import { PEDIDOS_ADMIN, VENTAS_MENSUALES, PEDIDOS_POR_ESTADO, STOCK_CRITICO } from "../../data/admin";
-import { PRODUCTOS } from "../../data/productos";
+import { obtenerResumenAdmin } from "../../services/adminService";
 import { formatoSoles } from "../../utils/formato";
 import "./AdminPaginas.css";
 
-const formatoCorto = (n) => `S/ ${(n / 1000).toFixed(1)}K`;
+// 61800 -> "S/ 61.8K"; los montos menores a mil se muestran completos
+const formatoCorto = (n) => (n >= 1000 ? `S/ ${(n / 1000).toFixed(1)}K` : formatoSoles(n));
 
 export default function AdminResumen() {
+  // Todos los datos vienen de la API (GET /api/admin/resumen)
+  const [resumen, setResumen] = useState(null);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    let activo = true;
+    obtenerResumenAdmin()
+      .then((datos) => {
+        if (activo) setResumen(datos);
+      })
+      .catch(() => {
+        if (activo) setError("No pudimos cargar el resumen. Intenta nuevamente.");
+      });
+    return () => {
+      activo = false;
+    };
+  }, []);
+
   // Fecha de hoy, ej. "Viernes, 6 de noviembre"
   const hoy = new Date().toLocaleDateString("es-PE", { weekday: "long", day: "numeric", month: "long" });
   const fecha = hoy.charAt(0).toUpperCase() + hoy.slice(1);
 
-  // Tarjetas: todo calculado desde los datos
-  const pendientes = PEDIDOS_ADMIN.filter((p) => p.estado !== "Entregado").length;
-  const ventas = PEDIDOS_ADMIN.reduce((suma, p) => suma + p.total, 0);
-  const productosActivos = PRODUCTOS.length;
-  const stockCritico = PRODUCTOS.filter((p) => p.stock <= STOCK_CRITICO).length;
+  const saludo = (
+    <div className="admin-saludo">
+      <p className="admin-saludo__fecha">{fecha}</p>
+      <h2 className="admin-saludo__titulo">Bienvenido, admin</h2>
+    </div>
+  );
+
+  if (error) {
+    return (
+      <>
+        {saludo}
+        <p className="panel aviso-panel" role="alert">{error}</p>
+      </>
+    );
+  }
+
+  if (!resumen) {
+    return (
+      <>
+        {saludo}
+        <p className="panel aviso-panel" role="status">Cargando resumen…</p>
+      </>
+    );
+  }
+
+  const {
+    pedidos_pendientes: pendientes,
+    ventas_registradas: ventas,
+    productos_activos: productosActivos,
+    stock_critico: stockCritico,
+    ventas_mensuales: ventasMensuales,
+    pedidos_por_estado: pedidosPorEstado,
+  } = resumen;
 
   // Gráfico: último mes frente al anterior
-  const ultimo = VENTAS_MENSUALES[VENTAS_MENSUALES.length - 1];
-  const anterior = VENTAS_MENSUALES[VENTAS_MENSUALES.length - 2];
-  const crecimiento = (((ultimo.monto - anterior.monto) / anterior.monto) * 100).toFixed(1);
-  const pedidosMes = PEDIDOS_POR_ESTADO.reduce((suma, e) => suma + e.cantidad, 0);
-  const ticketPromedio = Math.round(ultimo.monto / pedidosMes);
+  const ultimo = ventasMensuales[ventasMensuales.length - 1];
+  const anterior = ventasMensuales[ventasMensuales.length - 2];
+  const pedidosMes = pedidosPorEstado.reduce((suma, e) => suma + e.cantidad, 0);
+
+  // Si no hubo ventas el mes anterior (o no hay pedidos) no se puede calcular y no se muestra
+  const crecimiento = anterior.monto > 0 ? ((ultimo.monto - anterior.monto) / anterior.monto) * 100 : null;
+  const ticketPromedio = pedidosMes > 0 ? Math.round(ultimo.monto / pedidosMes) : 0;
 
   return (
     <>
-      <div className="admin-saludo">
-        <p className="admin-saludo__fecha">{fecha}</p>
-        <h2 className="admin-saludo__titulo">Bienvenido, admin</h2>
-      </div>
+      {saludo}
 
       <section className="resumen__tarjetas" aria-label="Indicadores principales">
         <TarjetaDato titulo="Pedidos pendientes" valor={pendientes} nota="Requieren seguimiento" Icono={ClipboardList} />
-        <TarjetaDato titulo="Ventas registradas" valor={formatoSoles(ventas)} nota="En pedidos recientes" Icono={ShoppingCart} />
+        <TarjetaDato titulo="Ventas registradas" valor={formatoSoles(ventas)} nota="En todos los pedidos" Icono={ShoppingCart} />
         <TarjetaDato titulo="Productos activos" valor={productosActivos} nota="En el catálogo" Icono={Package} />
         <TarjetaDato titulo="Stock crítico" valor={stockCritico} nota="Productos por reponer" Icono={Info} alerta />
       </section>
@@ -47,7 +93,11 @@ export default function AdminResumen() {
             <div>
               <h3 className="panel__titulo">
                 Evolución de ventas
-                <span className="crecimiento">+{crecimiento}%</span>
+                {crecimiento !== null && (
+                  <span className="crecimiento">
+                    {crecimiento >= 0 ? "+" : ""}{crecimiento.toFixed(1)}%
+                  </span>
+                )}
               </h3>
               <p className="panel__sub">Valor referencial de pedidos registrados</p>
             </div>
@@ -60,13 +110,13 @@ export default function AdminResumen() {
             <div><small>Ticket promedio</small><strong>{formatoSoles(ticketPromedio)}</strong></div>
           </div>
 
-          <GraficoVentas datos={VENTAS_MENSUALES} />
+          <GraficoVentas datos={ventasMensuales} />
         </article>
 
         <article className="panel">
           <h3 className="panel__titulo">Estado de pedidos</h3>
           <p className="panel__sub">Distribución del mes actual</p>
-          <DonaEstados datos={PEDIDOS_POR_ESTADO} />
+          <DonaEstados datos={pedidosPorEstado} />
         </article>
       </section>
     </>

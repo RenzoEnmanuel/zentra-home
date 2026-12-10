@@ -11,6 +11,8 @@ const adaptar = (p) => ({
   marca: p.marca ?? "",
   imagenes: p.imagenes?.length ? p.imagenes : [p.imagen_url],
   caracteristicas: p.caracteristicas ?? [],
+  calificacion_promedio: p.calificacion_promedio ?? 0,
+  total_resenas: p.total_resenas ?? 0,
 });
 
 export async function obtenerProductos() {

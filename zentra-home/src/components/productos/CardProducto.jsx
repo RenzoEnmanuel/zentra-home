@@ -4,7 +4,7 @@ import { formatoSoles, estadoStock } from "../../utils/formato";
 import "./CardProducto.css";
 
 export default function CardProducto({ producto, onSeleccionar, onAgregar }) {
-  const { nombre, imagenes, precio_oferta, precio_regular, stock } = producto;
+    const { nombre, imagenes, precio_oferta, precio_regular, stock, calificacion_promedio, total_resenas } = producto;
   const estado = estadoStock(stock);
 
   const manejarTeclado = (e) => {
@@ -35,7 +35,7 @@ export default function CardProducto({ producto, onSeleccionar, onAgregar }) {
       {precio_regular > precio_oferta && (
         <p className="card__precio-antes">{formatoSoles(precio_regular)}</p>
       )}
-      <Estrellas valor={0} total={0} />
+      <Estrellas valor={calificacion_promedio} total={total_resenas} />
       <p className={`estado estado--${estado.clase}`}>{estado.texto}</p>
 
       <button className="boton-carrito" disabled={estado.agotado} onClick={manejarAgregar}>

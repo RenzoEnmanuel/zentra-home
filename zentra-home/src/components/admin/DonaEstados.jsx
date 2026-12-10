@@ -9,12 +9,16 @@ export default function DonaEstados({ datos }) {
   const total = datos.reduce((suma, d) => suma + d.cantidad, 0);
 
   // Arma los tramos del círculo: "azul 0% 22%, naranja 22% 49%, ..."
+  // Sin pedidos en el mes, el círculo se muestra completo en gris
   let acumulado = 0;
-  const tramos = datos.map((d) => {
-    const inicio = acumulado;
-    acumulado += (d.cantidad / total) * 100;
-    return `${COLORES[d.estado]} ${inicio}% ${acumulado}%`;
-  });
+  const tramos =
+    total === 0
+      ? ["#e8ecf0 0% 100%"]
+      : datos.map((d) => {
+          const inicio = acumulado;
+          acumulado += (d.cantidad / total) * 100;
+          return `${COLORES[d.estado]} ${inicio}% ${acumulado}%`;
+        });
 
   return (
     <>
@@ -34,7 +38,7 @@ export default function DonaEstados({ datos }) {
 
       <ul className="leyenda">
         {datos.map((d) => {
-          const porcentaje = Math.round((d.cantidad / total) * 100);
+          const porcentaje = total === 0 ? 0 : Math.round((d.cantidad / total) * 100);
           return (
             <li key={d.estado}>
               <div className="leyenda__fila">

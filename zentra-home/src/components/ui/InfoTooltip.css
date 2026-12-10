@@ -1,0 +1,137 @@
+.info-tip {
+  position: relative;
+  display: inline-flex;
+}
+
+.info-tip__boton {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  color: var(--color-primario);
+  transition: background 0.2s, color 0.2s;
+}
+.info-tip__boton:hover,
+.info-tip__boton[aria-expanded="true"] {
+  background: var(--color-primario);
+  color: var(--color-fondo);
+}
+.info-tip__boton:focus-visible {
+  outline: 2px solid var(--banner-3);
+  outline-offset: 2px;
+}
+
+/* Tarjeta flotante */
+.info-tip__tarjeta {
+  position: absolute;
+  top: calc(100% + 12px);
+  z-index: 30;
+  width: 290px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid rgba(65, 114, 112, 0.25);
+  box-shadow: 0 12px 32px rgba(21, 73, 69, 0.18);
+  color: var(--color-texto);
+  font-size: 0.75rem;
+  line-height: 1.45;
+  text-align: left;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+  pointer-events: none;
+}
+.info-tip__tarjeta--visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.info-tip__tarjeta--izq { left: -12px; }
+.info-tip__tarjeta--centro { left: 50%; margin-left: -145px; }
+
+/* Puente invisible para que el mouse pueda pasar del ícono a la tarjeta */
+.info-tip__tarjeta::before {
+  content: "";
+  position: absolute;
+  top: -14px;
+  left: 0;
+  right: 0;
+  height: 14px;
+}
+/* Flechita */
+.info-tip__tarjeta::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 20px;
+  width: 10px;
+  height: 10px;
+  background: #fff;
+  border-left: 1px solid rgba(65, 114, 112, 0.25);
+  border-top: 1px solid rgba(65, 114, 112, 0.25);
+  transform: rotate(45deg);
+}
+.info-tip__tarjeta--centro::after { left: 50%; margin-left: -5px; }
+
+.info-tip__cabecera {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e6ecea;
+  font-family: var(--fuente-destacada);
+  font-size: 0.8rem;
+  letter-spacing: 0.03em;
+  color: var(--color-primario);
+}
+.info-tip__icono-titulo {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--color-primario);
+  color: #fff;
+}
+
+.info-tip__lista {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  list-style: none;
+}
+.info-tip__lista li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.info-tip__lista svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--banner-3);
+}
+
+.info-tip__nota {
+  padding-top: 8px;
+  border-top: 1px dashed #d4dedb;
+  font-size: 0.68rem;
+  color: #5d6f6b;
+}
+
+/* En móvil la tarjeta se ancla al ancho de pantalla para no salirse */
+@media (max-width: 600px) {
+  .info-tip__tarjeta { width: min(290px, calc(100vw - 40px)); }
+  .info-tip__tarjeta--centro { left: auto; right: -12px; margin-left: 0; }
+  .info-tip__tarjeta--centro::after { left: auto; right: 18px; margin-left: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .info-tip__tarjeta { transition: none; }
+}

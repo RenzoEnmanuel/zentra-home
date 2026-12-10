@@ -5,6 +5,7 @@ import RastreoPedido from "../components/rastreo/RastreoPedido";
 import { formatoFecha, formatoSolesExacto } from "../utils/formato";
 import { OPCIONES_ENTREGA } from "../data/checkout";
 import "./Rastreo.css";
+import BotonCalificar from "../components/resenas/BotonCalificar";
 
 // Busca el pedido y muestra el resultado. Se dibuja con "key={codigo}" (ver abajo)
 function ResultadoPedido({ codigo }) {
@@ -48,6 +49,8 @@ function ResultadoPedido({ codigo }) {
           <strong>{formatoSolesExacto(pedido.monto_total)}</strong>
         </p>
       </div>
+
+      <BotonCalificar codigoPedido={pedido.codigo_rastreo} />
 
       <Link to="/" className="boton-pildora boton-pildora--claro">Seguir comprando</Link>
     </section>

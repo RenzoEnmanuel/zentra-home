@@ -1,0 +1,158 @@
+/* Estilos compartidos: Cambios y Devoluciones, ¿Quiénes somos? y Términos */
+.info { padding-bottom: 56px; }
+
+/* ---------- Cabecera ---------- */
+.info-cabecera {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 48px 20px 72px;
+  background: var(--color-primario);
+  color: var(--color-fondo);
+  text-align: center;
+}
+.info-cabecera__icono {
+  width: 56px; height: 56px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: rgba(247, 247, 247, 0.14);
+}
+.info-cabecera h1 {
+  font-family: var(--fuente-titulos);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+}
+.info-cabecera p { max-width: 620px; font-size: 0.95rem; line-height: 1.6; opacity: 0.9; }
+
+/* ---------- Contenido (sube un poco sobre la cabecera) ---------- */
+.info__contenido {
+  display: grid;
+  gap: 24px;
+  max-width: 1000px;
+  margin: -36px auto 0;
+  padding: 0 20px;
+}
+.info__dos { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.info__acciones { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.info__acciones .boton-pildora { padding: 10px 24px; }
+.info__titulo-suelto {
+  margin-bottom: 14px;
+  font-family: var(--fuente-titulos);
+  font-size: 1.25rem;
+  color: var(--color-primario);
+}
+
+/* ---------- Tarjeta base ---------- */
+.info-tarjeta {
+  padding: 28px;
+  border: 1px solid #e3e3e3;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+}
+.info-tarjeta h2 {
+  margin-bottom: 12px;
+  font-family: var(--fuente-titulos);
+  font-weight: 400;
+  font-size: 1.25rem;
+  color: var(--color-primario);
+}
+.info-tarjeta p { font-size: 0.92rem; line-height: 1.75; color: #3b4a47; }
+.info-tarjeta p + p { margin-top: 10px; }
+.info-tarjeta__icono-texto { display: flex; gap: 12px; align-items: flex-start; }
+.info-tarjeta__icono-texto svg { flex-shrink: 0; margin-top: 3px; color: var(--banner-3); }
+
+/* Misión y visión */
+.info-tarjeta--mision { border-top: 5px solid var(--color-primario); }
+.info-tarjeta--vision { border-top: 5px solid var(--banner-3); }
+.info-tarjeta__etiqueta {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin-bottom: 10px; padding: 4px 12px;
+  border-radius: 999px; background: #e6f0ee; color: var(--color-primario);
+  font-family: var(--fuente-destacada); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase;
+}
+
+/* ---------- Destacado (cambios y devoluciones) ---------- */
+.info-destacado {
+  display: flex; gap: 18px; align-items: flex-start;
+  padding: 24px 28px;
+  border-radius: 20px;
+  background: #e6f0ee;
+  border: 1px solid #b7d3cd;
+  color: var(--color-primario);
+}
+.info-destacado svg { flex-shrink: 0; margin-top: 2px; }
+.info-destacado h2 { margin-bottom: 6px; font-family: var(--fuente-titulos); font-weight: 400; font-size: 1.25rem; }
+.info-destacado p { font-size: 0.92rem; line-height: 1.7; }
+
+/* ---------- Pasos ---------- */
+.pasos { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.paso {
+  position: relative; display: grid; gap: 8px; align-content: start;
+  padding: 20px 16px 16px; border-radius: 16px; background: #f4f7f6; color: var(--color-primario);
+}
+.paso__numero {
+  position: absolute; top: -12px; left: 16px;
+  width: 26px; height: 26px; display: grid; place-items: center;
+  border-radius: 50%; background: var(--color-primario); color: #fff;
+  font-family: var(--fuente-destacada); font-size: 0.8rem; font-weight: 700;
+}
+.paso h3 { font-family: var(--fuente-destacada); font-size: 0.95rem; }
+.paso p { font-size: 0.8rem; line-height: 1.55; color: #4b5b58; }
+
+/* ---------- Listas con ícono ---------- */
+.lista-iconos { list-style: none; display: grid; gap: 12px; }
+.lista-iconos li { display: flex; gap: 10px; align-items: flex-start; font-size: 0.88rem; line-height: 1.55; color: #3b4a47; }
+.lista-iconos svg { flex-shrink: 0; margin-top: 2px; }
+.lista-iconos--si svg { color: #1f7a4f; }
+.lista-iconos--no svg { color: var(--color-agotado); }
+
+/* ---------- Preguntas frecuentes ---------- */
+.faq { display: grid; gap: 10px; }
+.faq details { border: 1px solid #e3e3e3; border-radius: 12px; padding: 0 16px; }
+.faq summary {
+  padding: 14px 0; cursor: pointer; list-style: none;
+  font-family: var(--fuente-destacada); font-size: 0.9rem; color: var(--color-primario);
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; float: right; font-size: 1.2rem; line-height: 1; }
+.faq details[open] summary::after { content: "–"; }
+.faq details p { padding-bottom: 14px; }
+
+/* ---------- Quiénes somos: valores ---------- */
+.valores { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.valor {
+  display: grid; gap: 8px; justify-items: start; padding: 22px;
+  border: 1px solid #e3e3e3; border-radius: 16px; background: #fff;
+}
+.valor__icono {
+  width: 44px; height: 44px; display: grid; place-items: center;
+  border-radius: 12px; background: #e6f0ee; color: var(--color-primario);
+}
+.valor h3 { font-family: var(--fuente-destacada); font-size: 1rem; color: var(--color-primario); }
+.valor p { font-size: 0.85rem; line-height: 1.6; color: #4b5b58; }
+
+/* ---------- Términos: índice + secciones ---------- */
+.info__contenido--terminos { grid-template-columns: 260px 1fr; align-items: start; }
+.indice { position: sticky; top: 96px; padding: 20px; }
+.indice h2 { font-size: 1rem; }
+.indice ol { display: grid; gap: 8px; padding-left: 18px; font-size: 0.8rem; }
+.indice a { color: #3b4a47; }
+.indice a:hover { color: var(--color-primario); text-decoration: underline; }
+.terminos { display: grid; gap: 16px; }
+.terminos__numero { color: var(--banner-3); }
+.terminos__lista { margin-top: 10px; padding-left: 20px; display: grid; gap: 6px; font-size: 0.92rem; line-height: 1.6; color: #3b4a47; }
+
+/* ---------- Adaptación ---------- */
+@media (max-width: 900px) {
+  .pasos { grid-template-columns: repeat(2, 1fr); gap: 22px 16px; }
+  .valores { grid-template-columns: 1fr; }
+  .info__contenido--terminos { grid-template-columns: 1fr; }
+  .indice { position: static; }
+}
+@media (max-width: 640px) {
+  .info__dos { grid-template-columns: 1fr; }
+  .pasos { grid-template-columns: 1fr; }
+  .info-tarjeta { padding: 22px 18px; }
+  .info-destacado { padding: 20px 18px; }
+}

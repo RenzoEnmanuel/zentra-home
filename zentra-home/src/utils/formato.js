@@ -19,3 +19,7 @@ export const formatoSolesExacto = (numero) =>
 // Fecha legible a partir de la que guarda el pedido: 6 de noviembre de 2026
 export const formatoFecha = (iso) =>
   new Date(iso).toLocaleDateString("es-PE", { day: "numeric", month: "long", year: "numeric" });
+
+// Fecha y hora: 23 de noviembre de 2026 a las 10:42 a. m.
+export const formatoFechaHora = (valor) =>
+  new Date(valor).toLocaleString("es-PE", { dateStyle: "long", timeStyle: "short" });

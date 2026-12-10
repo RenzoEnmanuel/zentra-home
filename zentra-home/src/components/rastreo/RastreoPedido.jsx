@@ -35,7 +35,7 @@ export default function RastreoPedido({ codigoInicial = "" }) {
           <details className="rastreo__ayuda">
             <summary>¿Qué es código de compra?</summary>
             <p>
-              Es el código que te mostramos al finalizar tu compra (por ejemplo, ZH-2026-0001).
+              Es el código que te mostramos al finalizar tu compra (por ejemplo, ZH-2026-K7M4QX).
               También lo encuentras en el correo donde enviamos tu boleta.
             </p>
           </details>

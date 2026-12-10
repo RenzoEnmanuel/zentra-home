@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Producto extends Model
 {
@@ -38,4 +39,16 @@ class Producto extends Model
     {
         return $this->belongsTo(Categoria::class, 'id_categoria', 'id_categoria');
     }
+    
+    public function resenas(): HasMany
+    {
+        return $this->hasMany(Resena::class, 'id_producto', 'id_producto');
+    }    
+
+    // Solo las reseñas que no fueron ocultadas por el admin
+    public function resenasVisibles(): HasMany
+    {
+        return $this->hasMany(Resena::class, 'id_producto', 'id_producto')
+                    ->where('visible', true);
+    }    
 }

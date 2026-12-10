@@ -1,7 +1,7 @@
 import { Star } from "lucide-react";
 import "./Estrellas.css";
 
-export default function Estrellas({ valor = 0, total = 0, size = 14 }) {
+export default function Estrellas({ valor = 0, total, size = 14 }) {
   return (
     <div className="estrellas" aria-label={`Valoración ${valor} de 5`}>
       {[1, 2, 3, 4, 5].map((n) => (
@@ -11,7 +11,7 @@ export default function Estrellas({ valor = 0, total = 0, size = 14 }) {
           className={n <= Math.round(valor) ? "estrella estrella--llena" : "estrella"}
         />
       ))}
-      <span className="estrellas__total">({total})</span>
+      {total !== undefined && <span className="estrellas__total">({total})</span>}
     </div>
   );
 }

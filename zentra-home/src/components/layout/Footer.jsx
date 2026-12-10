@@ -4,6 +4,7 @@ import libro from "../../assets/img/footer/libro-reclamaciones.png";
 import facebook from "../../assets/img/footer/facebook.png";
 import instagram from "../../assets/img/footer/instagram.png";
 import youtube from "../../assets/img/footer/youtube.png";
+import { Link } from "react-router-dom";
 import "./Footer.css";
 
 const columnas = [
@@ -11,19 +12,14 @@ const columnas = [
     titulo: "COMPRA CON CONFIANZA",
     conLibro: true,
     enlaces: [
-      { texto: "Términos y Condiciones" },
-      { texto: "Cambios y Devoluciones" },
-      { texto: "Seguridad y Privacidad" },
-      { texto: "Seguimiento de despacho", href: "#seguimiento" },
-      { texto: "Política de privacidad de datos" },
+      { texto: "Cambios y Devoluciones", to: "/cambios-y-devoluciones" },
     ],
   },
   {
     titulo: "SOBRE NOSOTROS",
     enlaces: [
-      { texto: "¿Quiénes Somos?" },
-      { texto: "Comprobante Electrónico" },
-      { texto: "Trabaja con nosotros" },
+      { texto: "¿Quiénes Somos?", to: "/quienes-somos" },
+      { texto: "Términos y Condiciones", to: "/terminos-y-condiciones" },
     ],
   },
 ];
@@ -50,7 +46,13 @@ export default function Footer() {
             <ul>
               {columna.enlaces.map((enlace) => (
                 <li key={enlace.texto}>
-                  {enlace.href ? <a href={enlace.href}>{enlace.texto}</a> : <span>{enlace.texto}</span>}
+                  {enlace.to ? (
+                    <Link to={enlace.to}>{enlace.texto}</Link>
+                  ) : enlace.href ? (
+                    <a href={enlace.href}>{enlace.texto}</a>
+                  ) : (
+                    <span>{enlace.texto}</span>
+                  )}
                 </li>
               ))}
             </ul>

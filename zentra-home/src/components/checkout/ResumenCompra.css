@@ -33,3 +33,12 @@
   font-size: 0.9rem;
 }
 .resumen__boton:disabled { opacity: 0.6; cursor: wait; }
+
+.resumen__volver {
+  display: block;
+  margin-top: 14px;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--color-primario);
+  text-decoration: underline;
+}

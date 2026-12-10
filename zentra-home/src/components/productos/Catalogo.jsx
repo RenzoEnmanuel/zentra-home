@@ -8,11 +8,13 @@ import ListaProductos from "./ListaProductos";
 import DetalleModal from "./DetalleModal";
 import useCarrito from "../../hooks/useCarrito";
 import "./Catalogo.css";
+import useCalificaciones from "../../hooks/useCalificaciones";
 
 export default function Catalogo() {
-  const { productos, cargando, error, reintentar } = useProductos();
-  const [categoria, setCategoria] = useState("Todos");
-  const [seleccionado, setSeleccionado] = useState(null);
+  const { version } = useCalificaciones();
+  const { productos, cargando, error, reintentar } = useProductos(version);
+  const [ categoria, setCategoria] = useState("Todos");
+  const [ seleccionado, setSeleccionado] = useState(null);
   const { agregar } = useCarrito();
 
   // La búsqueda vive en la URL (?q=...), porque la escribe el Navbar
@@ -31,6 +33,10 @@ export default function Catalogo() {
   const mensajeVacio = consulta
     ? `No encontramos productos para «${consulta}». Prueba con términos más generales.`
     : "No se encontraron electrodomésticos en esta categoría";
+
+  // El modal guarda una copia del producto; así se mantiene al día cuando se recargan las estrellas
+  const productoAbierto =
+    seleccionado && (productos.find((p) => p.id_producto === seleccionado.id_producto) ?? seleccionado);
 
   return (
     <section id="productos" className="catalogo">
@@ -55,9 +61,9 @@ export default function Catalogo() {
         onAgregar={agregar}
       />
 
-      {seleccionado && (
+      {productoAbierto && (
         <DetalleModal
-          producto={seleccionado}
+          producto={productoAbierto}
           onCerrar={() => setSeleccionado(null)}
           onAgregar={agregar}
         />

@@ -80,3 +80,123 @@
 }
 
 .paso__acciones { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* Aviso de entorno de demostración (pantalla de pago) */
+.paso__demo {
+  margin-bottom: 16px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #fff6e0;
+  color: #7a5a00;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+/* ---------- Pantalla final: cabecera y comprobante ---------- */
+.final__cabecera {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+  padding: 18px 20px;
+  border-radius: 20px;
+  background: #e6f0ee;
+  color: var(--color-primario);
+}
+.final__cabecera .paso__titulo { margin-bottom: 4px; }
+.final__cabecera p { font-size: 0.9rem; line-height: 1.5; }
+.final__icono {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--color-primario);
+  color: #fff;
+}
+/* Mercado Pago: el pago aún no está completo */
+.final__cabecera--pendiente { background: #fff6e0; color: #7a5a00; }
+.final__cabecera--pendiente .paso__titulo { color: #7a5a00; }
+.final__cabecera--pendiente .final__icono { background: #c98a00; }
+
+.final__codigo { margin-bottom: 22px; }
+.final__codigo .codigo-pedido { margin-bottom: 8px; }
+.final__copiar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--color-primario);
+  text-decoration: underline;
+}
+
+.comprobante {
+  margin-bottom: 22px;
+  padding: 24px;
+  background: #efefef;
+  border-radius: 24px;
+  color: var(--color-primario);
+}
+.comprobante__titulo {
+  margin-bottom: 14px;
+  font-family: var(--fuente-titulos);
+  font-size: 1.15rem;
+  font-weight: 400;
+}
+.comprobante dd { margin: 0; }
+.comprobante__datos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 20px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #d4d4d4;
+}
+.comprobante__datos dt,
+.comprobante__bloques h3 {
+  margin-bottom: 2px;
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #777;
+}
+.comprobante__datos dd { font-size: 0.9rem; font-weight: 600; overflow-wrap: anywhere; }
+
+.comprobante__productos { margin: 0; padding: 8px 0; list-style: none; border-bottom: 1px solid #d4d4d4; }
+.comprobante__productos li { display: flex; align-items: center; gap: 14px; padding: 10px 0; }
+.comprobante__productos img {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  border-radius: 10px;
+  background: #fff;
+}
+.comprobante__producto-info { flex: 1; min-width: 0; display: grid; gap: 2px; font-size: 0.88rem; }
+.comprobante__producto-info small { color: #666; }
+.comprobante__productos li > span { font-size: 0.9rem; font-weight: 700; white-space: nowrap; }
+
+.comprobante__totales { display: grid; gap: 8px; padding: 14px 0 16px; border-bottom: 1px solid #d4d4d4; font-size: 0.9rem; }
+.comprobante__totales div { display: flex; justify-content: space-between; }
+.comprobante__total { font-size: 1.05rem; font-weight: 700; }
+
+.comprobante__bloques { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding-top: 16px; font-size: 0.88rem; line-height: 1.5; }
+.comprobante__bloques p { margin: 0; }
+
+.paso__acciones .boton-pildora { display: inline-flex; align-items: center; gap: 8px; }
+
+@media (max-width: 560px) {
+  .comprobante__datos,
+  .comprobante__bloques { grid-template-columns: 1fr; }
+}
+
+/* Al imprimir solo queda el comprobante, sin barra de pasos ni botones */
+@media print {
+  .checkout__encabezado,
+  .stepper,
+  .paso__acciones,
+  .no-imprimir { display: none !important; }
+  .checkout__contenido { max-width: none; padding: 0; }
+  .final__cabecera,
+  .comprobante { border: 1px solid #ccc; background: #fff; break-inside: avoid; }
+}

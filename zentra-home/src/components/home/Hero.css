@@ -1,11 +1,16 @@
 .hero {
-  display: grid;
-  grid-template-columns: minmax(340px, 1fr) 1.4fr;
-  min-height: 420px;
+  --ratio: 1.6;                          /* proporción de los banners (Hero.jsx la actualiza sola) */
+  --alto: clamp(420px, 38vw, 640px);     /* alto del banner: crece con la pantalla, entre 420 y 640 px */
+  display: flex;
+  max-width: 1600px;
+  min-height: var(--alto);
+  margin-inline: auto;
   background: var(--color-fondo);
 }
 
 .hero__contenido {
+  flex: 1 1 0;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -45,10 +50,15 @@
   list-style: none;
   font-size: 0.8rem;
 }
-.hero__garantias li { display: flex; align-items: center; gap: 8px; }
+.hero__garantias > li { display: flex; align-items: center; gap: 6px; }
 
-/* Imagen */
-.hero__visual { position: relative; min-height: 320px; }
+/* Imagen: su ancho es alto × proporción, así la foto llena el recuadro sin recortarse.
+   El tope (66%) solo actúa si algún día usas banners mucho más anchos, para que el texto siempre tenga espacio. */
+.hero__visual {
+  position: relative;
+  flex: 0 0 min(calc(var(--alto) * var(--ratio)), 66%);
+  overflow: hidden;
+}
 .hero__imagen {
   position: absolute;
   inset: 0;
@@ -86,8 +96,9 @@
 .hero__punto { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, 0.5); }
 .hero__punto--activo { background: #fff; }
 
-@media (max-width: 900px) {
-  .hero { grid-template-columns: 1fr; }
+/* Pantallas medianas y pequeñas: texto arriba y banner completo debajo, a todo el ancho */
+@media (max-width: 1199px) {
+  .hero { flex-direction: column; max-width: none; min-height: 0; }
   .hero__contenido { padding: 28px 20px; }
-  .hero__visual { height: 260px; }
+  .hero__visual { flex: none; width: 100%; aspect-ratio: var(--ratio); }
 }

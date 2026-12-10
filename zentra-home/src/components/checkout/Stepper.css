@@ -56,6 +56,19 @@
   color: var(--color-primario);
 }
 
+/* Pasos completados: enlace para volver. Mantiene el mismo diseño (círculo arriba, texto abajo) */
+.stepper__enlace {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+.stepper__enlace .stepper__circulo { transition: transform 0.15s; }
+.stepper__enlace:hover .stepper__circulo { transform: scale(1.1); }
+.stepper__enlace:hover .stepper__etiqueta { text-decoration: underline; }
+.stepper__enlace:focus-visible { outline: 2px solid var(--banner-3); outline-offset: 4px; border-radius: 8px; }
+
 @media (max-width: 600px) {
   .stepper { padding: 14px 16px; }
   .stepper__etiqueta { font-size: 0.7rem; }

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { Search, User, ChevronDown, ShoppingCart } from "lucide-react";
 import useCarrito from "../../hooks/useCarrito";
 import useAuth from "../../hooks/useAuth";
@@ -8,6 +8,7 @@ import "./Navbar.css";
 
 export default function Navbar() {
   const navigate = useNavigate();
+  const { pathname } = useLocation();
   const [params] = useSearchParams();
   const consulta = params.get("q") ?? "";
   const [sesionAbierta, setSesionAbierta] = useState(false);
@@ -46,6 +47,11 @@ export default function Navbar() {
     await salir();
   };
 
+  // Si ya está en el inicio, el enlace no cambia de página: se sube manualmente
+  const irAlInicio = () => {
+    if (pathname === "/") window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   const buscar = (e) => {
     e.preventDefault();
     const texto = new FormData(e.currentTarget).get("q").trim();
@@ -55,9 +61,9 @@ export default function Navbar() {
 
   return (
     <header className="navbar">
-      <a href="#inicio" className="navbar__logo">
+      <Link to="/" className="navbar__logo" aria-label="Ir al inicio de Zentra Home" onClick={irAlInicio}>
         <img src={logo} alt="Zentra Home" />
-      </a>
+      </Link>
 
       <form className="navbar__buscador" onSubmit={buscar} role="search">
         <Search size={18} />

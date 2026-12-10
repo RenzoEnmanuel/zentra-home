@@ -1,0 +1,50 @@
+.aviso-calif {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 900;
+  display: flex;
+  gap: 14px;
+  width: 360px;
+  max-width: calc(100vw - 32px);
+  padding: 16px 18px;
+  border: 1px solid rgba(65, 114, 112, 0.25);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgba(21, 73, 69, 0.22);
+  animation: aviso-entrada 0.35s ease-out;
+}
+
+.aviso-calif__icono {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-primario);
+  color: #fff;
+}
+
+.aviso-calif__texto { flex: 1; min-width: 0; font-size: 0.82rem; }
+.aviso-calif__texto strong { color: var(--color-primario); font-family: var(--fuente-destacada); }
+.aviso-calif__texto p { margin: 4px 0 12px; line-height: 1.4; color: #555; }
+
+.aviso-calif__acciones { display: flex; align-items: center; gap: 14px; }
+.aviso-calif__acciones .boton-pildora { padding: 8px 20px; }
+.aviso-calif__ahora-no { font-size: 0.78rem; color: #777; text-decoration: underline; }
+
+.aviso-calif__cerrar { align-self: flex-start; color: #999; }
+
+@keyframes aviso-entrada {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 600px) {
+  .aviso-calif { right: 16px; left: 16px; bottom: 16px; width: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aviso-calif { animation: none; }
+}

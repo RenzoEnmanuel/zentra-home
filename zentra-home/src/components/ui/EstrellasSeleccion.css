@@ -1,0 +1,19 @@
+.estrellas-sel { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+
+.estrellas-sel__estrella {
+  display: grid;
+  place-items: center;
+  padding: 2px;
+  color: #b9b9b9;
+  transition: transform 0.15s, color 0.15s;
+}
+.estrellas-sel__estrella svg { fill: currentColor; }
+.estrellas-sel__estrella--llena { color: #f2a900; }
+.estrellas-sel__estrella:hover { transform: scale(1.12); }
+.estrellas-sel__estrella:focus-visible { outline: 2px solid var(--banner-3); border-radius: 6px; }
+
+.estrellas-sel__texto { margin-left: 10px; font-size: 0.8rem; color: #666; }
+
+@media (prefers-reduced-motion: reduce) {
+  .estrellas-sel__estrella { transition: none; }
+}

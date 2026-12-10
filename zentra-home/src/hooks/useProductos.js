@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { obtenerProductos } from "../services/productosService.js";
 
-export default function useProductos() {
+export default function useProductos(recarga = 0) {
   const [productos, setProductos] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState(null);
@@ -26,7 +26,7 @@ export default function useProductos() {
     return () => {
       cancelado = true;
     };
-  }, [intento]);
+   }, [intento, recarga]);
 
   const reintentar = () => {
     setCargando(true);

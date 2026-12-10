@@ -1,28 +1,70 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Search, Pencil, Plus } from "lucide-react";
 import FormularioProducto from "../../components/admin/FormularioProducto";
-import useProductos from "../../hooks/useProductos";
+import {
+  listarProductosAdmin,
+  crearProductoAdmin,
+  actualizarProductoAdmin,
+  cambiarActivoProducto,
+} from "../../services/adminService";
 import { STOCK_CRITICO } from "../../data/admin";
 import { formatoSoles, normalizarTexto } from "../../utils/formato";
 import "./AdminPaginas.css";
 
-export default function AdminProductos() {
-  const { productos: base, cargando, error, reintentar } = useProductos();
+// Convierte el error de validación de Laravel (422) en el formato que entiende el formulario:
+// un Error con "campos" = { campo: "mensaje" } para marcar cada campo en rojo.
+function errorDeFormulario(e) {
+  const errores = e.response?.data?.errors;
+  if (!errores) return new Error("No se pudo guardar el producto. Intenta nuevamente.");
 
-  // La API aún no guarda cambios, así que se llevan en memoria:
-  //  - nuevos: productos creados aquí
-  //  - cambios: ediciones y activar/desactivar, por id_producto
-  const [nuevos, setNuevos] = useState([]);
-  const [cambios, setCambios] = useState({});
+  // Los errores de imagen y de especificaciones no tienen un campo único que marcar:
+  // van como mensaje general
+  const esAparte = (campo) => campo === "imagen_url" || campo.startsWith("caracteristicas");
+
+  const campos = {};
+  for (const [campo, mensajes] of Object.entries(errores)) {
+    if (!esAparte(campo)) campos[campo] = mensajes[0];
+  }
+
+  const mensajeAparte = Object.entries(errores).find(([campo]) => esAparte(campo))?.[1][0];
+  const error = new Error(mensajeAparte ?? "Revisa los datos ingresados.");
+  error.campos = campos;
+  return error;
+}
+
+export default function AdminProductos() {
+  // Los productos vienen de la API (GET /api/admin/productos): activos y desactivados
+  const [productos, setProductos] = useState([]);
+  const [cargando, setCargando] = useState(true);
+  const [error, setError] = useState(""); // no se pudo cargar la lista
+  const [aviso, setAviso] = useState(""); // no se pudo activar o desactivar un producto
+  const [intento, setIntento] = useState(0);
   const [formulario, setFormulario] = useState(null); // null = cerrado | "nuevo" | un producto
   const [busqueda, setBusqueda] = useState("");
 
-  // Lista final: nuevos + catálogo, con los cambios aplicados. Sin dato, "activo" es true.
-  const productos = [...nuevos, ...base].map((p) => ({
-    activo: true,
-    ...p,
-    ...cambios[p.id_producto],
-  }));
+  useEffect(() => {
+    let activo = true;
+    listarProductosAdmin()
+      .then((datos) => {
+        if (!activo) return;
+        setProductos(datos);
+        setError("");
+      })
+      .catch(() => {
+        if (activo) setError("No pudimos cargar los productos. Intenta nuevamente.");
+      })
+      .finally(() => {
+        if (activo) setCargando(false);
+      });
+    return () => {
+      activo = false;
+    };
+  }, [intento]);
+
+  const reintentar = () => {
+    setCargando(true);
+    setIntento((n) => n + 1);
+  };
 
   // Buscar por nombre, SKU o categoría (sin importar mayúsculas ni tildes)
   const texto = normalizarTexto(busqueda.trim());
@@ -31,18 +73,33 @@ export default function AdminProductos() {
       !texto || normalizarTexto(`${p.nombre} ${p.codigo_sku} ${p.categoria}`).includes(texto)
   );
 
-  const cambiarActivo = (p) =>
-    setCambios((c) => ({ ...c, [p.id_producto]: { ...c[p.id_producto], activo: !p.activo } }));
-
-  const guardarProducto = (datos) => {
-    if (formulario === "nuevo") {
-      setNuevos((lista) => [
-        { id_producto: Date.now(), activo: true, descripcion: "", caracteristicas: [], imagenes: [datos.imagen_url], ...datos },
-        ...lista,
-      ]);
-    } else {
-      setCambios((c) => ({ ...c, [formulario.id_producto]: { ...c[formulario.id_producto], ...datos } }));
+  // Guarda en la base de datos y actualiza la fila con lo que responde la API
+  const cambiarActivo = async (p) => {
+    try {
+      const actualizado = await cambiarActivoProducto(p.id_producto, !p.activo);
+      setProductos((lista) => lista.map((x) => (x.id_producto === p.id_producto ? actualizado : x)));
+      setAviso("");
+    } catch {
+      setAviso("No se pudo cambiar la disponibilidad del producto.");
     }
+  };
+
+  // El formulario espera esta función: si lanza un error, lo muestra dentro del formulario
+  const guardarProducto = async (datos) => {
+    try {
+      if (formulario === "nuevo") {
+        const creado = await crearProductoAdmin(datos);
+        setProductos((lista) => [creado, ...lista]);
+      } else {
+        const actualizado = await actualizarProductoAdmin(formulario.id_producto, datos);
+        setProductos((lista) =>
+          lista.map((x) => (x.id_producto === actualizado.id_producto ? actualizado : x))
+        );
+      }
+    } catch (e) {
+      throw errorDeFormulario(e);
+    }
+    setAviso("");
     setFormulario(null);
   };
 
@@ -74,6 +131,8 @@ export default function AdminProductos() {
           <Plus size={14} aria-hidden="true" /> Nuevo producto
         </button>
       </div>
+
+      {aviso && <p className="panel aviso-panel" role="alert">{aviso}</p>}
 
       {cargando && <p className="panel aviso-panel" role="status">Cargando productos…</p>}
 

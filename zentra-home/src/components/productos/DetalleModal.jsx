@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { X, Minus, Plus, ShoppingCart } from "lucide-react";
 import Estrellas from "../ui/Estrellas";
+import ListaResenas from "../resenas/ListaResenas";
+import useResenas from "../../hooks/useResenas";
 import { formatoSoles, estadoStock } from "../../utils/formato";
 import "./DetalleModal.css";
 
@@ -12,6 +14,13 @@ export default function DetalleModal({ producto, onCerrar, onAgregar }) {
   const [pestana, setPestana] = useState("Descripción");
 
   const estado = estadoStock(producto.stock);
+
+  const {
+    datos: resenas,
+    cargando: cargandoResenas,
+    error: errorResenas,
+    reintentar: reintentarResenas,
+  } = useResenas(producto.id_producto, pestana === "Opiniones");  
 
   // Mientras está abierto: Esc lo cierra y la página de atrás no se desplaza
   useEffect(() => {
@@ -71,7 +80,7 @@ export default function DetalleModal({ producto, onCerrar, onAgregar }) {
           <div className="detalle__info">
             {producto.marca && <span className="detalle__marca">{producto.marca}</span>}
             <h2 className="detalle__nombre">{producto.nombre}</h2>
-            <Estrellas valor={0} total={0} size={16} />
+            <Estrellas valor={producto.calificacion_promedio} total={producto.total_resenas} size={16} />
 
             <p className="detalle__precio">{formatoSoles(producto.precio_oferta)}</p>
             {producto.precio_regular > producto.precio_oferta && (
@@ -128,7 +137,22 @@ export default function DetalleModal({ producto, onCerrar, onAgregar }) {
                 <p>Sin especificaciones registradas.</p>
               ))}
 
-            {pestana === "Opiniones" && <p>Aún no hay opiniones para este producto.</p>}
+            {pestana === "Opiniones" && (
+              <>
+                {cargandoResenas && <p>Cargando opiniones…</p>}
+
+                {errorResenas && !resenas && (
+                  <p>
+                    {errorResenas}
+                    <button className="resenas__reintentar" onClick={reintentarResenas}>
+                      Reintentar
+                    </button>
+                  </p>
+                )}
+
+                {resenas && <ListaResenas datos={resenas} />}
+              </>
+            )}
           </div>
         </div>
       </div>

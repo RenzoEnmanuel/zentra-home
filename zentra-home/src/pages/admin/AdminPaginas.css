@@ -108,6 +108,7 @@
 .modal__datos dd { font-weight: 700; text-align: right; }
 .modal label { font-size: 0.8rem; color: #5c6b68; display: grid; gap: 6px; }
 .modal select { padding: 10px 12px; border: 1px solid #cfd9d6; border-radius: 8px; font: inherit; }
+.modal__ayuda { margin: 0; font-size: 0.75rem; color: #7a8a87; }
 .modal__acciones { display: flex; justify-content: flex-end; gap: 10px; }
 
 /* ---------- Adaptación ---------- */
@@ -171,4 +172,82 @@
 
 @media (max-width: 560px) {
   .modal__rejilla { grid-template-columns: 1fr; }
+}
+
+/* ---------- Clientes ---------- */
+.clientes__tarjetas { grid-template-columns: repeat(3, 1fr); }
+
+.cliente__subtitulo { font-family: var(--fuente-destacada); font-size: 0.95rem; margin: 6px 0 10px; }
+.cliente__vacio { font-size: 0.82rem; color: #7a8884; }
+.cliente__pedidos { list-style: none; display: grid; gap: 8px; }
+.cliente__pedidos li {
+  display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 14px;
+  padding: 10px 14px; border: 1px solid #edf1f0; border-radius: 10px; font-size: 0.82rem;
+}
+.cliente__pedidos small { display: block; font-size: 0.7rem; color: #7a8884; }
+
+@media (max-width: 1000px) {
+  .clientes__tarjetas { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .clientes__tarjetas { grid-template-columns: 1fr; }
+  .cliente__pedidos li { grid-template-columns: 1fr auto; }
+}
+
+/* ---------- Subida de imagen (formulario de producto) ---------- */
+.subida__titulo { font-family: var(--fuente-destacada); font-weight: 700; font-size: 0.8rem; color: var(--color-primario); }
+.subida {
+  position: relative;
+  display: flex; align-items: center; gap: 16px;
+  padding: 14px; border: 1px dashed #b7d3cd; border-radius: 12px; background: #f7faf9;
+}
+.campo--error .subida { border-color: var(--color-agotado); }
+.subida__vista, .subida__vacia {
+  width: 84px; height: 84px; flex-shrink: 0; border-radius: 10px;
+  object-fit: cover; border: 1px solid #dfe6e4; background: #fff;
+}
+.subida__vacia { display: grid; place-items: center; color: #7a8884; }
+.subida__info { display: grid; gap: 6px; justify-items: start; min-width: 0; }
+.subida__info small { font-size: 0.72rem; color: #7a8884; overflow-wrap: anywhere; }
+.subida__quitar {
+  margin-left: auto; width: 32px; height: 32px; display: grid; place-items: center;
+  border-radius: 50%; border: 1px solid #cfd9d6; background: #fff; color: #5c6b68;
+}
+.subida__quitar:hover { background: #fdecec; color: var(--color-agotado); border-color: #f1b5b5; }
+
+/* ---------- Descripción y especificaciones (formulario de producto) ---------- */
+.modal--ancho .campo textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #cfd9d6;
+  border-radius: 8px;
+  background: #fff;
+  font: inherit;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  resize: vertical;
+}
+.modal--ancho .campo--error textarea { border-color: var(--color-agotado); }
+.modal--ancho .campo textarea:focus-visible { outline: 2px solid var(--banner-3); outline-offset: 1px; }
+.campo__contador { justify-self: end; font-size: 0.72rem; color: #7a8884; }
+
+.specs { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.specs__fila { display: grid; grid-template-columns: 1fr 1.4fr auto; gap: 8px; align-items: center; }
+.specs__fila input {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid #cfd9d6;
+  border-radius: 8px;
+  background: #fff;
+  font: inherit;
+  font-size: 0.82rem;
+}
+.specs__fila input:focus-visible { outline: 2px solid var(--banner-3); outline-offset: 1px; }
+.specs__agregar { justify-self: start; display: inline-flex; align-items: center; gap: 6px; }
+.specs__agregar:disabled { opacity: 0.5; cursor: not-allowed; }
+
+@media (max-width: 560px) {
+  .specs__fila { grid-template-columns: 1fr auto; }
+  .specs__fila input:first-child { grid-column: 1 / -1; }
 }
